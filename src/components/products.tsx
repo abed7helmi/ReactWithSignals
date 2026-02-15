@@ -4,13 +4,22 @@ import {signal} from "@preact/signals-react";
 const products = signal<ProductModel[]>([
         {id: 1, name: "comp", price: 450, selected: false},
         {id: 2, name: "Printer", price: 450, selected: false},
-        {id: 1, name: "smart phone", price: 450, selected: false},
+        {id: 3, name: "smart phone", price: 450, selected: false},
     ]
 );
 
 
 
 export default function Products() {
+
+    function select(product: ProductModel) {
+
+
+        const prods = products.value.map(p=> (p.id == product.id) ? {...p, selected : ! product.selected} : p);
+
+        products.value = [...prods]
+    }
+
     return (
         <div>
             <table className="table table-striped">
@@ -23,13 +32,13 @@ export default function Products() {
                 <tbody>
                 {products.value.map(product => (
 
-                        <tr>
+                        <tr key={product.id}>
                             <td>{product.id}</td>
                             <td>{product.name}</td>
                             <td>{product.price}</td>
                             <td>
-                                {product.selected ? (<button>Selected</button>) : (
-                                    <button>NotSelected</button>)}
+                                {product.selected ? (<button onClick={() => select(product)}>Selected</button>) : (
+                                    <button onClick={() => select(product)}>NotSelected</button>)}
                             </td>
 
                         </tr>
