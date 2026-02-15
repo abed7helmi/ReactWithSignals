@@ -13,6 +13,9 @@ export default function Products() {
 
     return (
         <div className="p-3">
+            <button onClick={() => store.saveProduct({id : new Date().getTime(),name : "A",price : 4500,selected : true})} className="btn btn-success">
+                ajouter product
+            </button>
 
             <table className="table table-striped">
                 <thead>

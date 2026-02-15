@@ -23,6 +23,13 @@ export class Store {
         const prods = this.products.value.filter(p=>p.id != product.id);
         this.products.value = [...prods]
     }
+
+
+
+    saveProduct(prod : ProductModel) {
+
+        this.products.value = [...this.products.value,prod]
+    }
 }
 
 export const state = new Store();
