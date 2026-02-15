@@ -1,5 +1,5 @@
 import type {ProductModel} from "../model/product.model.ts";
-import {signal} from "@preact/signals-react";
+import {computed, signal} from "@preact/signals-react";
 
 const products = signal<ProductModel[]>([
         {id: 1, name: "comp", price: 450, selected: false},
@@ -8,7 +8,9 @@ const products = signal<ProductModel[]>([
     ]
 );
 
-
+const selectedProducts = computed(() => products.value.filter(p => p.selected).length);
+const totalSelectedProducts = computed(() => products.value.filter(p => p.selected)
+    .reduce((sum,product) => sum+product.price, 0));
 
 export default function Products() {
 
@@ -21,7 +23,12 @@ export default function Products() {
     }
 
     return (
-        <div>
+        <div className="p-3">
+            <ul className="nav nav-pills">
+                <li><button> Selected count : {selectedProducts} </button></li>
+                <li><button> total: {totalSelectedProducts} </button></li>
+
+            </ul>
             <table className="table table-striped">
                 <thead>
                     <th>ID</th>
