@@ -3,6 +3,7 @@ import type {ProductModel} from "../model/product.model.ts";
 
 export class Store {
     products = signal<ProductModel[]>(this.loadState());
+    counter : number ;
 
     constructor() {
         effect(()=>{
@@ -14,13 +15,17 @@ export class Store {
     loadState(){
         const data = localStorage.getItem("store");
         if(data ===undefined) {
-            return JSON.parse(data)
+            const prods=  JSON.parse(data)
+            this.counter = prods.length;
+            return prods;
         }else {
-            return [
+            const prods= [
                 {id: 1, name: "comp", price: 450, selected: false},
                 {id: 2, name: "Printer", price: 450, selected: false},
                 {id: 3, name: "smart phone", price: 450, selected: false},
             ]
+            this.counter = prods.length;
+            return prods
         }
     }
 
@@ -42,9 +47,9 @@ export class Store {
 
 
 
-    saveProduct(prod : ProductModel) {
-
-        this.products.value = [...this.products.value,prod]
+    saveProduct(product : ProductModel) {
+        const prod = {...product , id :++this.counter};
+        this.products.value = [...this.products.value,{...prod}]
     }
 }
 
